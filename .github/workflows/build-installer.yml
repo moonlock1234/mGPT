@@ -1,0 +1,35 @@
+name: Build mlGPT Windows installer
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install PyInstaller
+        run: pip install pyinstaller
+
+      - name: Build application
+        run: pyinstaller --onefile --windowed --name mlGPT mlgpt.py
+
+      - name: Install Inno Setup
+        run: choco install innosetup -y
+
+      - name: Build installer
+        run: iscc mlGPT.iss
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: mlGPT-Windows-Installer
+          path: Output/mlGPT-Setup.exe
