@@ -32,4 +32,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: mlGPT-Windows-Installer
-          path: Output/mlGPT-Setup.exe
+          path: installer/mlGPT-Setup.exe
